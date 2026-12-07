@@ -156,7 +156,40 @@
       padding: 2.2rem 1.5rem 2.5rem;
       text-align: center;
       transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s;
-      overflow-y: auto;
+      overflow: hidden;
+    }
+
+    .cover-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      opacity: 0.22;
+      filter: grayscale(40%) contrast(1.05);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .cover-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 246, 245, 0.72) 0%,
+        rgba(249, 235, 233, 0.62) 50%,
+        rgba(245, 223, 220, 0.82) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cover-header,
+    .envelope-container,
+    .guest-box {
+      position: relative;
+      z-index: 2;
     }
 
     @media (min-width: 992px) {
@@ -774,6 +807,9 @@
 
       <!-- COVER / ENVELOPE -->
       <section id="cover-screen">
+        <img class="cover-bg-img" src="foto3.jpeg" alt="Background Septya & Esa">
+        <div class="cover-bg-overlay"></div>
+
         <div class="cover-header">
           <p>The Wedding of</p>
           <h2 class="font-script">Septya &amp; Esa</h2>
