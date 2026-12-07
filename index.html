@@ -512,7 +512,6 @@
       margin-bottom: 1.2rem;
     }
 
-    /* Gallery Grid */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -599,7 +598,8 @@
       color: #fff;
     }
 
-    .share-box {
+    /* Tanda Ucapan Box */
+    .wish-box {
       background: #fff;
       border-radius: 16px;
       padding: 1.4rem 1.2rem;
@@ -607,27 +607,103 @@
       text-align: left;
     }
 
-    .share-input {
+    .wish-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--burgundy);
+      margin-bottom: 0.35rem;
+    }
+
+    .wish-input,
+    .wish-textarea,
+    .wish-select {
       width: 100%;
       padding: 0.7rem 0.9rem;
       border-radius: 10px;
       border: 1px solid #d5bcc0;
       font-family: 'Montserrat', sans-serif;
       font-size: 0.85rem;
-      margin: 0.6rem 0 0.8rem;
+      color: var(--text-dark);
+      background: #fff;
+      margin-bottom: 0.85rem;
     }
 
-    .share-result {
-      font-size: 0.78rem;
-      word-break: break-all;
+    .wish-textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .wish-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .btn-wa-wish {
+      background: #fff;
+      color: var(--burgundy);
+      border: 1.5px solid var(--burgundy);
+      padding: 0.75rem 1.4rem;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      width: 100%;
+    }
+
+    .btn-wa-wish:hover {
       background: var(--blush);
-      padding: 0.7rem;
-      border-radius: 8px;
-      color: var(--burgundy-dark);
-      margin-bottom: 0.8rem;
     }
 
-    /* Floating Music Pill */
+    .wish-list {
+      margin-top: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      text-align: left;
+    }
+
+    .wish-item {
+      background: #fff;
+      border-radius: 12px;
+      padding: 0.95rem 1rem;
+      border: 1px solid rgba(107, 33, 44, 0.12);
+      box-shadow: 0 4px 12px rgba(107, 33, 44, 0.04);
+    }
+
+    .wish-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .wish-sender {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--burgundy-dark);
+    }
+
+    .wish-attendance {
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: var(--blush);
+      color: var(--burgundy);
+      padding: 0.2rem 0.6rem;
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+
+    .wish-message {
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--text-dark);
+    }
+
     #music-widget {
       position: fixed;
       bottom: 18px;
@@ -828,27 +904,45 @@
               class="btn-outline"
               target="_blank"
               rel="noopener noreferrer"
-              href="https://www.google.com/maps/search/?api=1&query=Kp.+Cibarengkok+Sumur+Batu+Babakan+Madang+Bogor"
+              href="https://maps.app.goo.gl/yZy3WQ3uAWAuihgEA"
             >
               📍 Buka Google Maps
             </a>
           </div>
         </section>
 
-        <!-- Generator Link Tamu WhatsApp -->
+        <!-- Tanda Ucapan -->
         <section class="section section-alt">
-          <h2 class="section-heading font-script">Kirim Undangan WA</h2>
+          <h2 class="section-heading font-script">Tanda Ucapan</h2>
           <p class="intro-text" style="margin-bottom:1rem;">
-            Ketik nama tamu untuk membuat link undangan khusus agar nama tamunya muncul otomatis saat dibuka.
+            Sampaikan doa restu dan ucapan terbaik untuk Septya &amp; Esa.
           </p>
-          <div class="share-box">
-            <label for="input-guest" style="font-size:0.8rem; font-weight:600; color:var(--burgundy);">Nama Tamu:</label>
-            <input id="input-guest" class="share-input" type="text" placeholder="Contoh: Keluarga Besar Bpk. Ahmad">
-            <div class="share-result" id="generated-link">Link akan muncul di sini...</div>
-            <button class="btn-open" id="copy-wa-btn" type="button" style="width:100%; justify-content:center;">
-              📋 Salin Teks &amp; Link WA
-            </button>
-          </div>
+
+          <form class="wish-box" id="wish-form">
+            <label class="wish-label" for="wish-name">Nama Anda:</label>
+            <input id="wish-name" class="wish-input" type="text" placeholder="Contoh: Arifin &amp; Istri" required>
+
+            <label class="wish-label" for="wish-attendance">Konfirmasi Kehadiran:</label>
+            <select id="wish-attendance" class="wish-select">
+              <option value="Hadir">Hadir</option>
+              <option value="Masih Ragu">Masih Ragu</option>
+              <option value="Berhalangan Hadir">Berhalangan Hadir</option>
+            </select>
+
+            <label class="wish-label" for="wish-message">Ucapan &amp; Doa:</label>
+            <textarea id="wish-message" class="wish-textarea" placeholder="Tulis ucapan dan doa restu untuk kedua mempelai..." required></textarea>
+
+            <div class="wish-actions">
+              <button class="btn-open" id="submit-wish-btn" type="submit" style="width:100%; justify-content:center;">
+                💌 Kirim Ucapan
+              </button>
+              <button class="btn-wa-wish" id="send-wa-wish-btn" type="button">
+                💬 Kirim Ucapan ke WA Mempelai
+              </button>
+            </div>
+          </form>
+
+          <div class="wish-list" id="wish-list"></div>
         </section>
 
         <!-- Penutup -->
@@ -879,7 +973,6 @@
     </div>
   </div>
 
-  <!-- Simpan file audio dengan nama happiest-girl.mp3 di folder yang sama dengan index.html -->
   <audio id="bg-music" loop preload="auto">
     <source src="happiest-girl.mp3" type="audio/mpeg">
   </audio>
@@ -888,8 +981,12 @@
     const params = new URLSearchParams(window.location.search);
     const guestParam = params.get("to");
     const guestEl = document.getElementById("guest-name");
+    const wishNameInput = document.getElementById("wish-name");
+
     if (guestParam && guestParam.trim() !== "") {
-      guestEl.textContent = guestParam.trim();
+      const cleanGuest = guestParam.trim();
+      guestEl.textContent = cleanGuest;
+      wishNameInput.value = cleanGuest;
     }
 
     const coverScreen = document.getElementById("cover-screen");
@@ -941,54 +1038,106 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    const inputGuest = document.getElementById("input-guest");
-    const generatedLinkEl = document.getElementById("generated-link");
-    const copyWaBtn = document.getElementById("copy-wa-btn");
+    // Tanda Ucapan
+    const wishForm = document.getElementById("wish-form");
+    const wishAttendanceInput = document.getElementById("wish-attendance");
+    const wishMessageInput = document.getElementById("wish-message");
+    const wishListEl = document.getElementById("wish-list");
+    const sendWaWishBtn = document.getElementById("send-wa-wish-btn");
 
-    const baseUrl = window.location.origin + window.location.pathname;
+    const STORAGE_KEY = "septya_esa_wishes_v1";
 
-    function buildInviteText(name) {
-      const cleanName = name.trim() || "Tamu Undangan";
-      const url = `${baseUrl}?to=${encodeURIComponent(cleanName)}`;
+    const defaultWishes = [
+      {
+        name: "Keluarga Besar",
+        attendance: "Hadir",
+        message: "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair. Semoga sakinah, mawaddah, warahmah."
+      }
+    ];
+
+    function getWishes() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return defaultWishes;
+        const parsed = JSON.parse(saved);
+        return Array.isArray(parsed) && parsed.length ? parsed : defaultWishes;
+      } catch {
+        return defaultWishes;
+      }
+    }
+
+    function saveWishes(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch {}
+    }
+
+    function renderWishes() {
+      const wishes = getWishes();
+      wishListEl.innerHTML = "";
+      wishes.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "wish-item";
+
+        const header = document.createElement("div");
+        header.className = "wish-item-header";
+
+        const sender = document.createElement("span");
+        sender.className = "wish-sender";
+        sender.textContent = item.name;
+
+        const badge = document.createElement("span");
+        badge.className = "wish-attendance";
+        badge.textContent = item.attendance;
+
+        const msg = document.createElement("p");
+        msg.className = "wish-message";
+        msg.textContent = item.message;
+
+        header.appendChild(sender);
+        header.appendChild(badge);
+        card.appendChild(header);
+        card.appendChild(msg);
+        wishListEl.appendChild(card);
+      });
+    }
+
+    renderWishes();
+
+    wishForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = wishNameInput.value.trim();
+      const attendance = wishAttendanceInput.value;
+      const message = wishMessageInput.value.trim();
+
+      if (!name || !message) return;
+
+      const updated = [{ name, attendance, message }, ...getWishes()];
+      saveWishes(updated);
+      renderWishes();
+
+      wishMessageInput.value = "";
+      const btn = document.getElementById("submit-wish-btn");
+      btn.textContent = "✅ Ucapan Terkirim!";
+      setTimeout(() => {
+        btn.textContent = "💌 Kirim Ucapan";
+      }, 2200);
+    });
+
+    sendWaWishBtn.addEventListener("click", () => {
+      const name = wishNameInput.value.trim() || "Tamu Undangan";
+      const attendance = wishAttendanceInput.value;
+      const message = wishMessageInput.value.trim() || "Selamat menempuh hidup baru Septya & Esa, semoga samawa.";
+
       const text =
 `Assalamu ’alaikum Warahmatullahi Wabarakatuh
 
-Kepada Yth. *${cleanName}*
+Tanda Ucapan untuk *Septya & Esa*:
+• Nama: *${name}*
+• Kehadiran: *${attendance}*
+• Ucapan & Doa: ${message}`;
 
-Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:
-
-*Septya Heti Heryanti & Muhamad Esa*
-
-📅 *26 – 27 Desember 2026*
-📍 *Kp. Cibarengkok RT.11 RW.04, Desa Sumur Batu, Kec. Babakan Madang, Kab. Bogor*
-
-Buka undangan digital:
-${url}
-
-Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
-
-Wassalamu ’alaikum Warahmatullahi Wabarakatuh`;
-      return { url, text };
-    }
-
-    function refreshLinkPreview() {
-      const { url } = buildInviteText(inputGuest.value);
-      generatedLinkEl.textContent = url;
-    }
-    refreshLinkPreview();
-    inputGuest.addEventListener("input", refreshLinkPreview);
-
-    copyWaBtn.addEventListener("click", async () => {
-      const { text } = buildInviteText(inputGuest.value);
-      try {
-        await navigator.clipboard.writeText(text);
-        copyWaBtn.textContent = "✅ Tersalin! Siap paste ke WA";
-        setTimeout(() => {
-          copyWaBtn.textContent = "📋 Salin Teks & Link WA";
-        }, 2500);
-      } catch {
-        alert("Gagal menyalin otomatis, silakan salin link secara manual.");
-      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
     });
   </script>
 </body>
