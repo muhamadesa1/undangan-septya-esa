@@ -35,7 +35,6 @@
       overflow-x: hidden;
     }
 
-    /* Typography */
     .font-script {
       font-family: 'Great Vibes', cursive;
     }
@@ -43,13 +42,11 @@
       font-family: 'Cormorant Garamond', serif;
     }
 
-    /* Split Screen Layout (Desktop) */
     .app-wrapper {
       display: flex;
       min-height: 100vh;
     }
 
-    /* Left Fixed Showcase (Desktop only) */
     .left-showcase {
       display: none;
     }
@@ -79,6 +76,7 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+        object-position: center 20%;
         filter: grayscale(100%) contrast(1.08) brightness(0.62);
         transition: transform 8s ease;
       }
@@ -198,7 +196,6 @@
       margin-top: 0.2rem;
     }
 
-    /* Envelope Illustration */
     .envelope-container {
       position: relative;
       width: 270px;
@@ -249,6 +246,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 20%;
       filter: grayscale(100%) contrast(1.1);
     }
 
@@ -296,7 +294,6 @@
       font-size: 1.2rem;
     }
 
-    /* Decorative Floral & Butterfly Badges */
     .deco-butterfly-left {
       position: absolute;
       left: -8px;
@@ -369,7 +366,7 @@
 
     /* ================= MAIN INVITATION CONTENT ================= */
     #main-content {
-      padding: 0 0 4rem;
+      padding: 0 0 4.5rem;
     }
 
     .section {
@@ -402,6 +399,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 20%;
       filter: grayscale(100%) contrast(1.08) brightness(0.65);
     }
 
@@ -440,7 +438,6 @@
       margin-bottom: 2rem;
     }
 
-    /* Bride & Groom Cards */
     .couple-block {
       margin: 1.5rem 0;
     }
@@ -475,7 +472,6 @@
       margin: 0.8rem 0;
     }
 
-    /* Countdown */
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -509,12 +505,44 @@
       display: block;
     }
 
-    /* Event Cards */
     .section-heading {
       font-size: 2.4rem;
       color: var(--burgundy);
       font-weight: 400;
       margin-bottom: 1.2rem;
+    }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 6px 16px rgba(107, 33, 44, 0.08);
+      aspect-ratio: 3 / 4;
+    }
+
+    .gallery-item.wide {
+      grid-column: span 2;
+      aspect-ratio: 4 / 5;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.04);
     }
 
     .event-card {
@@ -571,29 +599,6 @@
       color: #fff;
     }
 
-    /* Turut Mengundang */
-    .turut-list {
-      list-style: none;
-      font-size: 0.82rem;
-      line-height: 1.85;
-      color: var(--text-dark);
-      text-align: left;
-      background: #fff;
-      padding: 1.3rem 1.4rem;
-      border-radius: 14px;
-      border: 1px solid rgba(107, 33, 44, 0.12);
-    }
-
-    .turut-list li {
-      border-bottom: 1px dashed rgba(107, 33, 44, 0.12);
-      padding: 0.2rem 0;
-    }
-
-    .turut-list li:last-child {
-      border-bottom: none;
-    }
-
-    /* Guest Link Generator Box */
     .share-box {
       background: #fff;
       border-radius: 16px;
@@ -622,24 +627,55 @@
       margin-bottom: 0.8rem;
     }
 
-    /* Floating Music Button */
-    #music-btn {
+    /* Floating Music Pill */
+    #music-widget {
       position: fixed;
       bottom: 18px;
       right: 18px;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: none;
-      background: var(--burgundy);
+      background: var(--burgundy-dark);
       color: #fff;
-      font-size: 1.15rem;
-      cursor: pointer;
+      border-radius: 50px;
+      padding: 0.45rem 0.95rem 0.45rem 0.55rem;
       box-shadow: 0 6px 18px rgba(74, 20, 28, 0.35);
       z-index: 40;
       display: none;
       align-items: center;
+      gap: 0.55rem;
+      max-width: 265px;
+    }
+
+    #music-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--burgundy-light);
+      color: #fff;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .music-info {
+      font-size: 0.72rem;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-title {
+      font-weight: 600;
+      display: block;
+    }
+
+    .music-artist {
+      color: #f3dcd9;
+      font-size: 0.67rem;
+      display: block;
     }
   </style>
 </head>
@@ -648,8 +684,7 @@
   <div class="app-wrapper">
     <!-- Left Showcase (Desktop) -->
     <aside class="left-showcase">
-      <!-- Ganti src dengan foto kalian (misal: foto-prewed.jpg) -->
-      <img class="bg-photo" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80" alt="Septya & Esa">
+      <img class="bg-photo" src="foto2.jpeg" alt="Septya & Esa">
       <div class="left-overlay"></div>
       <div class="left-content">
         <p class="subtitle">The Wedding of</p>
@@ -675,8 +710,7 @@
           <div class="envelope-back"></div>
 
           <div class="photo-card">
-            <!-- Ganti src dengan foto kalian -->
-            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Septya & Esa">
+            <img src="foto1.jpeg" alt="Septya & Esa">
           </div>
 
           <div class="envelope-front-left"></div>
@@ -698,7 +732,7 @@
       <div id="main-content">
         <!-- Hero Mobile -->
         <div class="hero-mobile">
-          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" alt="Septya & Esa">
+          <img src="foto2.jpeg" alt="Septya & Esa">
           <div class="hero-mobile-text">
             <p style="font-size:0.85rem; letter-spacing:2px; margin-bottom:0.3rem;">THE WEDDING OF</p>
             <h2 class="font-script" style="font-size:3.2rem; font-weight:400; line-height:1.1;">Septya &amp; Esa</h2>
@@ -742,11 +776,26 @@
           </div>
         </section>
 
-        <!-- Rangkaian Acara -->
+        <!-- Galeri Foto -->
         <section class="section section-alt">
+          <h2 class="section-heading font-script">Momen Bahagia</h2>
+          <div class="gallery-grid">
+            <div class="gallery-item wide">
+              <img src="foto2.jpeg" alt="Septya & Esa - Adat Hitam Emas">
+            </div>
+            <div class="gallery-item">
+              <img src="foto1.jpeg" alt="Septya & Esa - Potret Berdampingan">
+            </div>
+            <div class="gallery-item">
+              <img src="foto3.jpeg" alt="Septya & Esa - Nuansa Klasik">
+            </div>
+          </div>
+        </section>
+
+        <!-- Rangkaian Acara -->
+        <section class="section">
           <h2 class="section-heading font-script">Rangkaian Acara</h2>
 
-          <!-- Siraman Rohani -->
           <div class="event-card">
             <span class="event-badge">Siraman Rohani</span>
             <h3 class="event-title">Sabtu Malam Minggu, 26 Desember 2026</h3>
@@ -756,7 +805,6 @@
             </p>
           </div>
 
-          <!-- Akad Nikah -->
           <div class="event-card">
             <span class="event-badge">Akad Nikah</span>
             <h3 class="event-title">Minggu, 27 Desember 2026</h3>
@@ -766,7 +814,6 @@
             </p>
           </div>
 
-          <!-- Resepsi -->
           <div class="event-card">
             <span class="event-badge">Resepsi Pernikahan</span>
             <h3 class="event-title">Sabtu – Minggu, 26–27 Desember 2026</h3>
@@ -785,6 +832,22 @@
             >
               📍 Buka Google Maps
             </a>
+          </div>
+        </section>
+
+        <!-- Generator Link Tamu WhatsApp -->
+        <section class="section section-alt">
+          <h2 class="section-heading font-script">Kirim Undangan WA</h2>
+          <p class="intro-text" style="margin-bottom:1rem;">
+            Ketik nama tamu untuk membuat link undangan khusus agar nama tamunya muncul otomatis saat dibuka.
+          </p>
+          <div class="share-box">
+            <label for="input-guest" style="font-size:0.8rem; font-weight:600; color:var(--burgundy);">Nama Tamu:</label>
+            <input id="input-guest" class="share-input" type="text" placeholder="Contoh: Keluarga Besar Bpk. Ahmad">
+            <div class="share-result" id="generated-link">Link akan muncul di sini...</div>
+            <button class="btn-open" id="copy-wa-btn" type="button" style="width:100%; justify-content:center;">
+              📋 Salin Teks &amp; Link WA
+            </button>
           </div>
         </section>
 
@@ -807,16 +870,21 @@
     </main>
   </div>
 
-  <!-- Tombol Musik Latar -->
-  <button id="music-btn" type="button" title="Putar/Jeda Musik">🎵</button>
+  <!-- Widget Musik Latar -->
+  <div id="music-widget">
+    <button id="music-btn" type="button" title="Putar/Jeda Musik">🔊</button>
+    <div class="music-info">
+      <span class="music-title">Happiest Girl</span>
+      <span class="music-artist">Stephen Dawes</span>
+    </div>
+  </div>
 
-  <!-- Ganti src audio dengan link MP3 lagu pilihan kalian -->
-  <audio id="bg-music" loop preload="none">
-    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-piano-109120.mp3" type="audio/mpeg">
+  <!-- Simpan file audio dengan nama happiest-girl.mp3 di folder yang sama dengan index.html -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="happiest-girl.mp3" type="audio/mpeg">
   </audio>
 
   <script>
-    // 1. Nama tamu otomatis dari parameter ?to=
     const params = new URLSearchParams(window.location.search);
     const guestParam = params.get("to");
     const guestEl = document.getElementById("guest-name");
@@ -824,16 +892,16 @@
       guestEl.textContent = guestParam.trim();
     }
 
-    // 2. Buka Amplop + Putar Musik
     const coverScreen = document.getElementById("cover-screen");
     const openBtn = document.getElementById("open-btn");
+    const musicWidget = document.getElementById("music-widget");
     const musicBtn = document.getElementById("music-btn");
     const bgMusic = document.getElementById("bg-music");
     let isPlaying = false;
 
     openBtn.addEventListener("click", () => {
       coverScreen.classList.add("opened");
-      musicBtn.style.display = "flex";
+      musicWidget.style.display = "flex";
       bgMusic.play().then(() => {
         isPlaying = true;
         musicBtn.textContent = "🔊";
@@ -855,7 +923,6 @@
       }
     });
 
-    // 3. Countdown menuju 27 Desember 2026 pukul 08:00 WIB (+07:00)
     const targetDate = new Date("2026-12-27T08:00:00+07:00").getTime();
     function updateCountdown() {
       const now = Date.now();
@@ -874,7 +941,6 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // 4. Generator Link & Teks WA per Tamu
     const inputGuest = document.getElementById("input-guest");
     const generatedLinkEl = document.getElementById("generated-link");
     const copyWaBtn = document.getElementById("copy-wa-btn");
